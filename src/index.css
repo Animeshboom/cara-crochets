@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-pink: #e90078;
+  --color-pink-dark: #c00063;
+  --color-plum: #4b102d;
+  --color-blush: #fff0f7;
+  --color-mist: #f5f6f9;
+  --color-ink: #383238;
+  --font-sans: 'Open Sans Variable', system-ui, sans-serif;
+  --font-display: 'Source Serif 4 Variable', Georgia, serif;
+}
+
+@layer base {
+  body { @apply bg-white font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display text-plum; text-wrap: balance; }
+  h1 { @apply text-4xl font-semibold leading-tight sm:text-5xl; }
+  h2 { @apply text-2xl font-semibold sm:text-3xl; }
+  h3 { @apply text-lg font-semibold; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-pink; }
+  input, select, textarea { @apply w-full rounded-md border border-neutral-300 bg-white px-3 py-2.5 text-base; }
+  input[type='checkbox'], input[type='radio'] { @apply size-4 w-4 shrink-0 accent-pink; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-pink px-6 text-sm font-semibold text-white hover:bg-pink-dark disabled:cursor-not-allowed disabled:bg-neutral-300; }
+  .btn-ghost { @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-pink px-6 text-sm font-semibold text-pink hover:bg-blush; }
+  .panel { @apply rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6; }
+  .note { @apply rounded-lg bg-blush px-4 py-3 text-sm text-plum; }
+  /* Scalloped crochet edge: the one decorative motif. */
+  .scallop { height: 14px; background: radial-gradient(circle at 12px 0, var(--edge, var(--color-blush)) 12px, transparent 12.5px) repeat-x; background-size: 24px 14px; }
+}
+
+/* ---------- Motion and depth. Only transform, translate, scale and opacity animate. ---------- */
+html { scroll-behavior: smooth; }
+html:has(dialog[open]) { overflow: hidden; }
+
+.nav-link { background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat; transition: background-size .25s, color .2s; }
+.nav-link:hover, .nav-link:focus-visible, .nav-link.active { background-size: 100% 2px; }
+.btn, .btn-ghost { transition: translate .2s ease-out, scale .15s, background-color .2s, box-shadow .2s; }
+.btn:not(:disabled):hover { box-shadow: 0 10px 22px -10px rgb(228 0 122 / .65); }
+.btn:active, .btn-ghost:active { scale: .97; }
+
+.skeleton { background: linear-gradient(100deg, #eef0f4 30%, #f9fafc 50%, #eef0f4 70%) 0 0 / 200% 100%; animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+.tilt { transform: perspective(900px) rotateX(calc(var(--my, 0) * -7deg)) rotateY(calc(var(--mx, 0) * 8deg)) translateY(var(--lift, 0)); transition: transform .25s ease-out, box-shadow .3s; }
+.group:hover .tilt, .tilt-soft:hover { --lift: -4px; box-shadow: 0 24px 40px -22px rgb(74 10 44 / .45); }
+.tilt-soft { transform: perspective(1400px) rotateX(calc(var(--my, 0) * -3deg)) rotateY(calc(var(--mx, 0) * 4deg)); }
+.hover-photo { opacity: 0; transition: opacity .45s; }
+@media (hover: hover) { .group:hover .hover-photo, .group:focus-within .hover-photo { opacity: 1; } }
+
+.zoom img { transition: scale .35s; transform-origin: calc(50% + var(--mx, 0) * 100%) calc(50% + var(--my, 0) * 100%); }
+.zoom.zoomed img { scale: 2; }
+@media (hover: hover) { .zoom:not(.zoomed):hover img { scale: 1.35; } }
+
+.float { animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { translate: 0 -12px; rotate: 18deg; } }
+.spin { animation: spin 40s linear infinite; }
+@keyframes spin { to { rotate: 1turn; } }
+
+@keyframes rise { from { opacity: 0; translate: 0 22px; } }
+.reveal { transition: opacity .6s ease-out var(--delay), translate .6s ease-out var(--delay); }
+.reveal-pending { opacity: 0; translate: 0 26px; }
+.stagger > * { animation: rise .45s ease-out both; }
+.stagger > :nth-child(2) { animation-delay: 60ms; }
+.stagger > :nth-child(3) { animation-delay: 120ms; }
+.stagger > :nth-child(4) { animation-delay: 180ms; }
+.stagger > :nth-child(n+5) { animation-delay: 240ms; }
+.page, .fade { animation: fade .35s ease-out; }
+@keyframes fade { from { opacity: 0; } }
+.dropdown, .toast { animation: drop .22s ease-out; }
+@keyframes drop { from { opacity: 0; translate: 0 -8px; } }
+.bump { animation: bump .45s ease-out; }
+.pop svg { animation: bump .45s ease-out; }
+@keyframes bump { 40% { scale: 1.3; } }
+.badge-sale { animation: rise .5s .2s ease-out both; }
+
+/* Scroll-linked effects, only where the browser supports them. */
+@supports (animation-timeline: view()) {
+  .parallax { scale: 1.16; animation: parallax linear both; animation-timeline: view(); }
+  .yarn { stroke-dasharray: 1; animation: draw linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+}
+@keyframes parallax { from { translate: 0 -6%; } to { translate: 0 6%; } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* Horizontal rail: swipe on touch, scroll elsewhere. */
+.rail { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x proximity; padding: 6px 2px 14px; }
+.rail > * { scroll-snap-align: start; }
+
+.drawer { position: fixed; inset: 0 0 0 auto; margin: 0; height: 100dvh; max-height: 100dvh; width: min(24rem, 92vw); padding: 0; border: 0; box-shadow: -20px 0 40px -20px rgb(0 0 0 / .3); }
+.drawer::backdrop { background: rgb(74 10 44 / .4); }
+.drawer[open] { animation: slide .3s ease-out; }
+@keyframes slide { from { translate: 100% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .tilt { transform: none !important; translate: none !important; }
+  .reveal-pending { opacity: 1; translate: none; }
+}
+
+/* Pinterest embed: a 9:16 video plus a footer of about 98px, both following the frame width. */
+.pin-frame { container-type: inline-size; overflow: hidden; }
+.pin-frame iframe { height: calc((100cqw - 2px) * 16 / 9 + 104px); }

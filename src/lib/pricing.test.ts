@@ -1,0 +1,38 @@
+import { describe, expect, it } from 'vitest'
+import { adSpend, estimate, GROWTH_ADS_MONTHLY, META_SETUP } from './pricing'
+
+describe('adSpend', () => {
+  it.each([[300, 2100, 9000], [500, 3500, 15000], [1000, 7000, 30000]])(
+    '₹%i a day is ₹%i a week and ₹%i over 30 days',
+    (daily, weekly, thirtyDay) => expect(adSpend(daily)).toEqual({ daily, weekly, thirtyDay }),
+  )
+})
+
+describe('estimate', () => {
+  const none = { website: null, seo: false, metaAds: false, social: null, dailyBudget: 0 } as const
+
+  it('is all zero with nothing selected', () => {
+    expect(estimate(none)).toEqual({ oneTime: 0, monthly: 0, adSpend30: 0, freeMonths: 0, maintenancePer6Months: 0 })
+  })
+  it('keeps website, fees, ad spend and maintenance apart', () => {
+    expect(estimate({ website: 'premium', seo: true, metaAds: true, social: 'growth', dailyBudget: 500 })).toEqual({
+      oneTime: 37000, // 35,000 website + 2,000 Meta setup
+      monthly: 14000, // 5,000 SEO + 4,000 Meta management + 5,000 social
+      adSpend30: 15000,
+      freeMonths: 2,
+      maintenancePer6Months: 5000,
+    })
+  })
+  it('gives Starter one free month', () => {
+    expect(estimate({ ...none, website: 'starter' })).toMatchObject({ oneTime: 20000, freeMonths: 1 })
+  })
+  it.each([['starter', 3000], ['growth', 5000], ['premium', 7000]] as const)('prices social %s', (social, fee) => {
+    expect(estimate({ ...none, social }).monthly).toBe(fee)
+  })
+})
+
+it('prices the combined social and ads package once, matching the calculator', () => {
+  expect(GROWTH_ADS_MONTHLY).toBe(7000)
+  const both = estimate({ website: null, seo: false, metaAds: true, social: 'starter', dailyBudget: 0 })
+  expect([both.monthly, both.oneTime]).toEqual([GROWTH_ADS_MONTHLY, META_SETUP])
+})

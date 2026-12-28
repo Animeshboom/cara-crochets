@@ -1,0 +1,60 @@
+.cg { overflow: hidden; padding: 36px 16px 44px; background: radial-gradient(40% 35% at 0 100%, #fde3ee 0, transparent 100%), radial-gradient(30% 30% at 100% 0, #fde8f0 0, transparent 100%), #fdf7f3; }
+.cg-stage { max-width: 1240px; margin: 0 auto; container-type: inline-size; }
+.cg-head { position: relative; text-align: center; }
+.cg-decor { display: none; }
+.cg-eyebrow { display: flex; align-items: center; justify-content: center; gap: 12px; color: #6b1238; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+.cg-eyebrow::before, .cg-eyebrow::after { content: ''; width: 34px; height: 1.5px; background: #d4457c; }
+.cg-title { margin-top: 6px; color: #5e0a2e; font-size: clamp(29px, 8.6vw, 44px) !important; font-weight: 700 !important; line-height: 1.15 !important; }
+.cg-title em { color: #ea0b69; font-style: normal; }
+.cg-sub { max-width: 30rem; margin: 8px auto 0; font-size: 14px; }
+
+/* Phones: two balanced columns. Every card keeps its own proportions, so nothing is re-cropped. */
+.cg-grid { margin-top: 22px; columns: 2; column-gap: 10px; }
+.cg-grid li { break-inside: avoid; padding-bottom: 10px; }
+.cg-card { position: relative; display: block; aspect-ratio: var(--ratio); container-type: inline-size; filter: drop-shadow(0 8px 10px rgb(94 10 46 / .14)); transition: translate .3s ease, filter .3s ease; }
+.cg-card:hover { translate: 0 -6px; filter: drop-shadow(0 16px 16px rgb(94 10 46 / .2)); }
+.cg-face { position: absolute; inset: 0; background: #fce9ee; }
+.cg-face img { width: 100%; height: 100%; object-fit: cover; transition: scale .5s ease; }
+.cg-card:hover img { scale: 1.045; }
+.cg-face svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; pointer-events: none; }
+.cg-rim { stroke: #fff; stroke-width: 9; vector-effect: non-scaling-stroke; }
+.cg-line { stroke: #8d2a57; stroke-width: 2.4; vector-effect: non-scaling-stroke; }
+.cg-card:focus-visible { outline: none; }
+.cg-card:focus-visible .cg-line { stroke: #ea0b69; stroke-width: 12; }
+.cg-name, .cg-dash, .cg-arrow { position: absolute; }
+.cg-name { left: var(--x); top: var(--y); color: #5e0a2e; font-family: var(--font-display); font-size: var(--size); font-weight: 700; line-height: 1.04; letter-spacing: -.01em; transform-origin: left; transform: rotate(-2deg) scaleX(var(--squeeze)); }
+.cg-name span { display: block; white-space: nowrap; }
+.cg-name span + span { color: #ea0b69; }
+@media (max-width: 699px) { .cg-gifts .cg-name, .cg-accessories .cg-name { font-size: calc(var(--size) * 1.1); } }
+.cg-dash { left: var(--dx); top: var(--dy); width: calc(27 * var(--u)); height: max(1.5px, calc(2 * var(--u))); background: #8d2a57; }
+.cg-arrow { left: calc(var(--ax) - 15 * var(--u)); top: calc(var(--ay) - 15 * var(--u)); display: grid; place-items: center; width: calc(30 * var(--u)); height: calc(30 * var(--u)); border-radius: 50%; background: #ea0b69; color: #fff; }
+.cg-arrow svg { width: 55%; height: 55%; transition: translate .25s ease; }
+.cg-card:hover .cg-arrow svg { translate: 18% 0; }
+
+/* Tablet and desktop: the mock-up's composition. --p is one mock-up pixel. */
+@media (min-width: 700px) {
+  .cg { padding: 24px 16px 36px; }
+  .cg-grid, .cg-head { --p: calc(100cqw / 1042); }
+  .cg-head { height: calc(137 * var(--p)); }
+  .cg-decor { display: block; position: absolute; left: 0; top: 0; width: 100%; height: auto; pointer-events: none; }
+  .cg-head > p, .cg-head > h2 { position: absolute; left: 0; right: 0; margin: 0; max-width: none; white-space: nowrap; }
+  .cg-eyebrow { top: calc(14 * var(--p)); height: calc(20 * var(--p)); gap: calc(15 * var(--p)); font-size: calc(14.6 * var(--p)); }
+  .cg-eyebrow::before, .cg-eyebrow::after { width: calc(55 * var(--p)); }
+  .cg-title { top: calc(37 * var(--p)); font-size: calc(44.2 * var(--p)) !important; line-height: calc(56 * var(--p)) !important; }
+  .cg-sub { top: calc(98 * var(--p)); font-size: calc(14.2 * var(--p)); line-height: calc(20 * var(--p)); }
+  /* columns and rows are the card edges: 24 268 | 268 482 | 486 719 | 724 1021 */
+  .cg-grid { display: grid; columns: auto; gap: 0; margin: 0; padding-left: calc(24 * var(--p));
+    grid-template-columns: calc(244 * var(--p)) calc(214 * var(--p)) calc(4 * var(--p)) calc(233 * var(--p)) calc(5 * var(--p)) calc(297 * var(--p));
+    grid-template-rows: calc(6 * var(--p)) calc(10 * var(--p)) calc(9 * var(--p)) calc(160 * var(--p)) calc(15 * var(--p)) calc(107 * var(--p)) calc(51 * var(--p)) calc(2 * var(--p)); }
+  .cg-grid li { padding: 0; }
+  .cg-flowers { grid-area: 1 / 1 / 8 / 2; }
+  .cg-sweaters { grid-area: 3 / 2 / 7 / 3; }
+  .cg-cardigans { grid-area: 3 / 4 / 9 / 5; }
+  .cg-gifts { grid-area: 2 / 6 / 5 / 7; }
+  .cg-accessories { grid-area: 6 / 6 / 8 / 7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cg-card, .cg-face img, .cg-arrow svg { transition: none; }
+  .cg-card:hover, .cg-card:hover img, .cg-card:hover .cg-arrow svg { translate: none; scale: none; }
+}

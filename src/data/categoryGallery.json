@@ -1,0 +1,12 @@
+[
+  { "slug": "flowers", "lines": ["Crochet", "Flowers"], "image": "flowers",
+    "quad": [[47,159],[277,147],[294,498],[53,505]], "title": [66,175,31,0.94], "dash": [68,253], "arrow": [82,283] },
+  { "slug": "sweaters", "lines": ["Sweaters"], "image": "sweaters",
+    "quad": [[291,170],[505,163],[506,447],[297,454]], "title": [309,180,31,0.91], "dash": [311,229], "arrow": [323,260] },
+  { "slug": "cardigans", "lines": ["Cardigans"], "image": "cardigans",
+    "quad": [[519,183],[742,162],[737,500],[509,507]], "title": [534,198,34,0.95], "dash": [538,253], "arrow": [550,283] },
+  { "slug": "gifts", "lines": ["Handmade", "Gifts"], "image": "gifts",
+    "quad": [[755,166],[1039,153],[1044,329],[757,332]], "title": [773,181,27,0.84], "dash": [775,253], "arrow": [789,283] },
+  { "slug": "accessories", "lines": ["Accessories"], "image": "accessories",
+    "quad": [[752,347],[1039,344],[1042,505],[747,505]], "title": [768,364,27,0.91], "dash": [771,408], "arrow": [785,437] }
+]
