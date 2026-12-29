@@ -7,7 +7,7 @@ import Reveal from '../components/Reveal'
 import { whatsappLink } from '../data/digitalServices'
 import { useSeo } from '../hooks/seo'
 import { inr } from '../lib/money'
-import { GROWTH_ADS_MONTHLY, MAINTENANCE_PER_TERM, META_MANAGEMENT_MONTHLY, META_SETUP, SEO_MONTHLY, SOCIAL, TIMELINE, WEBSITE } from '../lib/pricing'
+import { GROWTH_ADS_MONTHLY, MAINTENANCE_PER_TERM, META_MANAGEMENT_MONTHLY, META_SETUP, SEO_MONTHLY, SOCIAL, TIMELINE, WEBSITE, PAYMENT_STAGES, paymentSchedule } from '../lib/pricing'
 import '../styles/services.css'
 
 const HELLO = 'Hi, I would like to discuss a website for my business.'
@@ -116,6 +116,21 @@ export default function Services() {
             <tbody>{WHY.map(([what, starter]) => <tr key={what}><th scope="row">{what}</th><td>{starter ? <span aria-label="Yes">✓</span> : <span className="sv-miss" aria-label="No">×</span>}</td><td><span aria-label="Yes">✓</span></td></tr>)}</tbody>
           </table>
           <p className="text-sm">You can see these features working in <Link to="/shop" className="font-semibold text-pink underline">this demo shop</Link>. Orders and payments in the demo are simulated.</p>
+        </div>
+
+        <div className="sv-pay">
+          <h3>How you pay for your website</h3>
+          <p>In three parts, so you pay as the work moves forward.</p>
+          <ol>
+            {PAYMENT_STAGES.map((stage, i) => (
+              <li key={stage.when}>
+                <p className="sv-pay-percent">{stage.percent}%</p>
+                <h4>{i + 1}. {stage.when}</h4>
+                <p>{stage.detail}</p>
+                <dl>{Object.entries(WEBSITE).map(([key, w]) => <div key={key}><dt>{w.name}</dt><dd>{inr(paymentSchedule(w.price)[i].amount)}</dd></div>)}</dl>
+              </li>
+            ))}
+          </ol>
         </div>
       </Section>
 

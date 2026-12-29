@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { whatsappLink } from '../data/digitalServices'
 import { inr } from '../lib/money'
 import {
-  AD_BUDGETS, adSpend, adViews, estimate, GROWTH_ADS_MONTHLY, MAINTENANCE_PER_TERM, META_MANAGEMENT_MONTHLY, META_SETUP, SEO_MONTHLY, SOCIAL, TIMELINE, WEBSITE,
+  AD_BUDGETS, adSpend, adViews, estimate, GROWTH_ADS_MONTHLY, MAINTENANCE_PER_TERM, paymentSchedule, META_MANAGEMENT_MONTHLY, META_SETUP, SEO_MONTHLY, SOCIAL, TIMELINE, WEBSITE,
   type Selection, type WebsitePlan,
 } from '../lib/pricing'
 
@@ -45,6 +45,7 @@ export default function Calculator() {
     ...oneTime.map(([name, price]) => `One-time: ${name}, ${inr(price)}`),
     ...monthly.map(([name, price]) => `Monthly: ${name}, ${inr(price)}`),
     sel.dailyBudget ? `Ad budget: ${inr(sel.dailyBudget)} a day, paid to Meta` : '',
+    site ? `Website payment: ${paymentSchedule(site.price).map((s) => `${inr(s.amount)} ${s.when.toLowerCase()}`).join(', ')}` : '',
     site ? `Maintenance after free support: ${inr(MAINTENANCE_PER_TERM)} per 6 months (optional)` : '',
     'Please share the details.',
   ].filter(Boolean).join('\n')
@@ -87,6 +88,12 @@ export default function Calculator() {
           <dt>Maintenance, per 6 months after free support (optional)</dt><dd data-testid="maintenance">{inr(total.maintenancePer6Months)}</dd>
         </dl>
         {sel.dailyBudget > 0 && <p>{inr(adSpend(sel.dailyBudget).weekly)} per week. Estimated {views(total.adSpend30)} ad views in 30 days, not guaranteed.</p>}
+        {site && (
+          <div className="sv-time">
+            <p><strong>Website payment</strong></p>
+            {paymentSchedule(site.price).map((s) => <p key={s.when} className="sv-line"><span>{s.when} ({s.percent}%)</span><span>{inr(s.amount)}</span></p>)}
+          </div>
+        )}
         {site && (
           <div className="sv-time">
             <p><strong>Working website:</strong> by week {TIMELINE.workingWeeks}</p>

@@ -127,3 +127,16 @@ body:has(.sv) footer { padding-bottom: 64px; }
 .sv-quote > div { flex: 1 1 280px; }
 .sv-quote h3 { font-size: 20px; }
 .sv-quote p { font-size: 14px; }
+
+.sv-pay { max-width: 56rem; margin: 28px auto 0; text-align: center; }
+.sv-pay > h3 { font-size: 22px; }
+.sv-pay > p { font-size: 14px; }
+.sv-pay ol { display: grid; gap: 14px; margin-top: 18px; }
+.sv-pay li { display: flex; flex-direction: column; padding: 22px 18px; border: 1px solid #f0d6e1; border-top: 5px solid var(--color-pink); border-radius: 22px; background: #fff; box-shadow: 0 16px 28px -24px rgb(75 16 45 / .6); }
+.sv-pay li > p.sv-pay-percent { font-family: var(--font-display); font-size: 46px; font-weight: 700; line-height: 1.1; color: var(--color-pink); }
+.sv-pay h4 { margin: 4px 0; font-size: 17px; font-weight: 800; color: var(--color-plum); }
+.sv-pay li > p { font-size: 13px; }
+.sv-pay dl { margin-top: auto; padding-top: 14px; font-size: 13px; }
+.sv-pay dl div { display: flex; justify-content: space-between; gap: 8px; padding-top: 6px; border-top: 1px solid #f2d6e2; margin-top: 6px; text-align: left; }
+.sv-pay dd { font-weight: 800; }
+@media (min-width: 720px) { .sv-pay ol { grid-template-columns: repeat(3, 1fr); } }

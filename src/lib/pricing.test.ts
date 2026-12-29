@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { adSpend, adViews, estimate, GROWTH_ADS_MONTHLY, META_SETUP } from './pricing'
+import { adSpend, adViews, estimate, paymentSchedule, GROWTH_ADS_MONTHLY, META_SETUP } from './pricing'
 
 describe('adSpend', () => {
   it.each([[300, 2100, 9000], [500, 3500, 15000], [1000, 7000, 30000]])(
@@ -39,4 +39,9 @@ it('prices the combined social and ads package once, matching the calculator', (
 
 it('estimates views from the published cost range', () => {
   expect(adViews(9000)).toEqual({ fewest: 32000, most: 164000 })
+})
+
+it('splits a website fee into 40, 40 and 20 percent', () => {
+  expect(paymentSchedule(20000).map((s) => s.amount)).toEqual([8000, 8000, 4000])
+  expect(paymentSchedule(35000).map((s) => s.amount)).toEqual([14000, 14000, 7000])
 })

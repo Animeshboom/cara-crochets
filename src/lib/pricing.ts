@@ -2,6 +2,15 @@
 /** Delivery time for either website plan. */
 export const TIMELINE = { workingWeeks: 6, fullMonths: '4 to 6' } as const
 
+/** How a website fee is paid. The percentages add up to 100. */
+export const PAYMENT_STAGES = [
+  { percent: 40, when: 'To start', detail: 'Paid when you confirm the project, before work begins.' },
+  { percent: 40, when: 'After design approval', detail: 'Paid once you have seen the design and confirmed it.' },
+  { percent: 20, when: 'After delivery', detail: 'The rest, paid when your website is delivered.' },
+] as const
+
+export const paymentSchedule = (price: number) => PAYMENT_STAGES.map((s) => ({ ...s, amount: (price * s.percent) / 100 }))
+
 /** Not part of either website price. */
 const BOTH_EXCLUDE = ['Domain and hosting charges', 'Product photography and content writing', 'Logo design', 'Social media management and Meta Ads', 'Monthly SEO service', 'Mobile app']
 
