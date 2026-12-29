@@ -1,0 +1,12 @@
+.ig-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; }
+.ig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+.ig-grid li { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 20px; background: var(--color-blush); }
+.ig-grid a { display: block; height: 100%; }
+.ig-grid img, .ig-grid video { width: 100%; height: 100%; object-fit: cover; }
+.ig-grid img { animation: ig-drift 7s ease-in-out infinite alternate; }
+.ig-grid li:nth-child(even) img { animation-direction: alternate-reverse; }
+.ig-grid li:nth-child(3n) img { animation-duration: 9s; }
+.ig-grid.is-paused img { animation-play-state: paused; }
+@keyframes ig-drift { from { scale: 1; translate: 0 0; } to { scale: 1.14; translate: 0 -3%; } }
+@media (min-width: 768px) { .ig-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
+@media (prefers-reduced-motion: reduce) { .ig-grid img { animation: none; } }

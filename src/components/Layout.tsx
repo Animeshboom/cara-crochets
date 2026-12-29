@@ -1,4 +1,5 @@
 import { Suspense, useEffect, useState } from 'react'
+import Footer from './Footer'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { COLLECTIONS } from '../data/collections'
 import { CATEGORIES } from '../data/products'
@@ -99,27 +100,7 @@ export default function Layout() {
       </main>
       <CartDrawer />
       <div className="scallop mt-16 rotate-180" style={{ ['--edge' as string]: 'var(--color-plum)' }} aria-hidden="true" />
-      <footer className="bg-plum text-sm text-blush">
-        <div className="wrap grid gap-8 py-10 sm:grid-cols-3">
-          <div>
-            <p className="font-display text-xl text-white">Cara Crochets</p>
-            <p className="mt-2">Handcrafted with love.</p>
-            <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
-              <Link to="/shop" className="nav-link py-1">Shop</Link>
-              <Link to="/#story" className="nav-link py-1">Our story</Link>
-              <Link to="/web-development" className="nav-link py-1">Web development</Link>
-            </p>
-          </div>
-          <div>
-            <p className="font-semibold text-white">Contact, as listed on caracrochets.com</p>
-            <p className="mt-2">Bhubaneswar<br />7846948818<br /><span className="break-all">caracrochet1@gmail.com</span></p>
-          </div>
-          <div>
-            <p className="font-semibold text-white">About this demo</p>
-            <p className="mt-2">A design preview by Animesh Ray. Demo prices, sample analytics, simulated checkout.</p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }

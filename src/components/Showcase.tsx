@@ -5,7 +5,13 @@ import Icon, { type IconName } from './Icons'
 import '../styles/showcase.css'
 
 const PROMISES: [IconName, string, string][] = [['leaf', '100%', 'Handmade'], ['heart', 'Unique', 'Designs'], ['gift', 'Perfect', 'for Gifting']]
-const SERVICES: [IconName, string, string][] = [['truck', 'Across India', 'Shipping'], ['returns', 'Easy', 'Returns'], ['shield', 'Secure', 'Checkout'], ['headset', 'Support', 'When You Need It']]
+/** [icon, first line, second line, detail] */
+const SERVICES: [IconName, string, string, string][] = [
+  ['truck', 'Shipping', 'across India', 'Sent from Bhubaneswar'],
+  ['returns', 'Easy', 'returns', 'Ask us before you order'],
+  ['shield', 'Secure', 'checkout', 'Demo: no payment taken'],
+  ['headset', 'Support when', 'you need it', 'Call 7846948818'],
+]
 
 /** The top of the homepage, laid out to the client's mock-up. */
 export default function Showcase() {
@@ -63,9 +69,17 @@ export default function Showcase() {
         </ul>
       </section>
 
-      <section className="sc-services" aria-label="Service highlights">
-        <ul className="sc-stage">
-          {SERVICES.map(([icon, a, b]) => <li key={a}><Icon name={icon} className="sc-service-icon" /><span>{a}<br />{b}</span></li>)}
+      <section className="sc-tags" aria-label="Service highlights">
+        <ul>
+          {SERVICES.map(([icon, a, b, detail]) => (
+            <li key={a}>
+              <span className="sc-tag">
+                <Icon name={icon} className="sc-tag-icon" />
+                <strong>{a} {b}</strong>
+                <small>{detail}</small>
+              </span>
+            </li>
+          ))}
         </ul>
       </section>
     </>

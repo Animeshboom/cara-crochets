@@ -1,0 +1,8 @@
+.yt-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; }
+.yt-rail { display: flex; gap: 14px; margin-top: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.yt-rail li { flex: 0 0 72%; scroll-snap-align: start; }
+.yt-frame { aspect-ratio: 9 / 16; overflow: hidden; border-radius: 22px; background: var(--color-plum); }
+.yt-frame iframe, .yt-frame img { width: 100%; height: 100%; border: 0; object-fit: cover; }
+.yt-rail p { margin-top: 8px; font-size: 13px; font-weight: 600; }
+@media (min-width: 560px) { .yt-rail li { flex-basis: calc(50% - 7px); } }
+@media (min-width: 900px) { .yt-rail li { flex-basis: calc(25% - 10.5px); } }

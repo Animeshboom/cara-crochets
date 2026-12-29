@@ -45,18 +45,11 @@
 .sc-cat span span { white-space: nowrap; }
 .sc-cat b { color: var(--color-plum); }
 
-.sc-services { background: #fff; }
-.sc-services ul { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 8px; padding: 20px 16px; }
-.sc-services li { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; line-height: 1.3; }
-.sc-service-icon { width: 30px; height: 30px; flex-shrink: 0; color: var(--color-pink); }
 
 @media (min-width: 768px) {
   .sc-cats ul { display: grid; grid-template-columns: repeat(5, 1fr); overflow: visible; gap: 8px; }
   .sc-cat { height: 74px; font-size: 12px; gap: 3px; }
   .sc-cat img { width: 44%; }
-  .sc-services ul { grid-template-columns: repeat(4, 1fr); padding: 0; }
-  .sc-services li { justify-content: center; padding: 8px 6px; margin: 18px 0; border-left: 1px solid #eee2e8; font-size: 12px; }
-  .sc-services li:first-child { border: 0; }
 }
 
 /* Tablet: two columns, with the composition bleeding to the right edge. */
@@ -101,15 +94,27 @@
   .sc-cat { height: calc(69 * var(--u)); padding: calc(1 * var(--u)); gap: calc(8 * var(--u)); border-width: calc(2 * var(--u)); border-radius: calc(12 * var(--u)); font-size: calc(10 * var(--u)); line-height: calc(12 * var(--u)); }
   .sc-cat img { width: calc(83 * var(--u)); border-radius: calc(9 * var(--u)); }
 
-  .sc-services ul { display: block; position: relative; height: calc(59 * var(--u)); padding: 0; }
-  .sc-services li { position: absolute; top: calc(14 * var(--u)); height: calc(31 * var(--u)); margin: 0; padding: 0; justify-content: flex-start; border: 0; gap: calc(10 * var(--u)); font-size: calc(9.6 * var(--u)); line-height: calc(12 * var(--u)); white-space: nowrap; }
-  .sc-services li:nth-child(1) { left: calc(114 * var(--u)); }
-  .sc-services li:nth-child(2) { left: calc(316 * var(--u)); }
-  .sc-services li:nth-child(3) { left: calc(507 * var(--u)); }
-  .sc-services li:nth-child(4) { left: calc(697 * var(--u)); }
-  .sc-services li:not(:first-child)::before { content: ''; position: absolute; top: 0; bottom: 0; border-left: 1px solid #eadde4; }
-  .sc-services li:nth-child(2)::before { left: calc(-63 * var(--u)); }
-  .sc-services li:nth-child(3)::before { left: calc(-55 * var(--u)); }
-  .sc-services li:nth-child(4)::before { left: calc(-49 * var(--u)); }
-  .sc-service-icon { width: calc(24 * var(--u)); height: calc(24 * var(--u)); }
 }
+
+/* Service highlights as swing tags hung on a strand of yarn. */
+.sc-tags { position: relative; overflow: hidden; padding: 6px 14px 30px; background: #fff; }
+.sc-tags ul { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; max-width: 1000px; margin: 0 auto; }
+.sc-tags li { position: relative; padding-top: 34px; }
+/* The yarn: one wave per tag, so the strand joins up across the row. */
+.sc-tags li::before { content: ''; position: absolute; top: 2px; left: -8px; right: -8px; height: 26px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 26' preserveAspectRatio='none'%3E%3Cpath d='M0 6C25 6 30 22 50 22S75 6 100 6' fill='none' stroke='%23e90078' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+/* The string from the yarn to the hole in the tag. */
+.sc-tags li::after { content: ''; position: absolute; top: 24px; left: 50%; height: 26px; border-left: 2px solid #e90078; z-index: 1; }
+.sc-tag { display: flex; flex-direction: column; align-items: center; height: 100%; padding: 30px 8px 18px; border-radius: 20px; background: #fff0f7; box-shadow: inset 0 0 0 7px #fff0f7, inset 0 0 0 8.5px #fff0f7; outline: 1.5px dashed #e98ab8; outline-offset: -8px; text-align: center; transform-origin: 50% 14px; position: relative; }
+.sc-tag::before { content: ''; position: absolute; top: 11px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border: 2px solid #e90078; border-radius: 50%; background: #fff; }
+.sc-tag-icon { width: 52px; height: 52px; padding: 12px; border-radius: 50%; background: #fff; color: var(--color-pink); }
+.sc-tag strong { margin-top: 10px; color: var(--color-plum); font-family: var(--font-display); font-size: 16px; line-height: 1.25; }
+.sc-tag small { margin-top: 4px; font-size: 12px; line-height: 1.35; }
+.sc-tags li:nth-child(even) .sc-tag { background: #fdf1e6; box-shadow: none; }
+@media (min-width: 768px) {
+  .sc-tags ul { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .sc-tags li::before { left: -11px; right: -11px; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sc-tags li:hover .sc-tag { animation: sc-swing .8s ease-out; }
+}
+@keyframes sc-swing { 25% { rotate: 5deg; } 55% { rotate: -3deg; } 80% { rotate: 1.5deg; } }

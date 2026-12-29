@@ -3,17 +3,17 @@ import { Link } from 'react-router-dom'
 import { Flower, Yarn } from '../components/Art'
 import CategoryGallery from '../components/CategoryGallery'
 import Img from '../components/Img'
+import InstagramGallery from '../components/InstagramGallery'
 import MotionReels from '../components/MotionReels'
 import PinterestGallery from '../components/PinterestGallery'
 import ProductCard, { Price } from '../components/ProductCard'
 import Reveal from '../components/Reveal'
 import Showcase from '../components/Showcase'
+import YouTubeShorts from '../components/YouTubeShorts'
 import { BEST_SELLERS, NEW_ARRIVALS, SEASONAL } from '../data/collections'
 import { magnetic } from '../hooks/motion'
 import { SITE_URL, useSeo } from '../hooks/seo'
 import { useStore } from '../state/store'
-
-const GALLERY = ['lily', 'butterfly-cardigan-women', 'calla-lily', 'flower-mate', 'sunflower-stem', 'white-flower-cardigan']
 
 export default function Home() {
   useSeo({
@@ -94,6 +94,8 @@ export default function Home() {
 
       <MotionReels />
 
+      <YouTubeShorts />
+
       <PinterestGallery />
 
       <section aria-labelledby="reviews" className="wrap mt-20">
@@ -103,19 +105,7 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <section aria-labelledby="gallery" className="wrap mt-20">
-        <h2 id="gallery">Instagram Gallery</h2>
-        <p className="mt-1 text-sm text-neutral-600">Preview using product photos. The Instagram feed is not connected.</p>
-        <ul className="mt-6 grid auto-rows-[9rem] grid-cols-2 gap-3 sm:auto-rows-[13rem] md:grid-cols-4">
-          {GALLERY.map((id, i) => (
-            <li key={id} className={i === 1 || i === 3 ? 'col-span-2' : ''}>
-              <Link to={`/product/${id}`} className="group block h-full overflow-hidden rounded-2xl">
-                <Img id={id} alt={byId.get(id)!.name} className="size-full object-cover transition duration-700 group-hover:scale-110" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <InstagramGallery />
 
       <Newsletter />
     </>
