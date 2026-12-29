@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import * as data from '../data/digitalServices'
 import { imageOf } from '../data/products'
 import { inr } from '../lib/money'
-import { AD_BUDGETS, adSpend, GROWTH_ADS_MONTHLY, META_MANAGEMENT_MONTHLY, META_SETUP, SOCIAL } from '../lib/pricing'
+import { AD_BUDGETS, adSpend, adViews, CPM_INDIA, CPM_SOURCE, GROWTH_ADS_MONTHLY, META_MANAGEMENT_MONTHLY, META_SETUP, SOCIAL } from '../lib/pricing'
 import Icon, { type IconName } from './Icons'
 import Reveal from './Reveal'
 import '../styles/digital.css'
@@ -34,7 +34,7 @@ export default function DigitalServices() {
 
   return (
     <div className="ds">
-      <section className="ds-intro" aria-labelledby="ds-title">
+      <section id="social" className="ds-intro" aria-labelledby="ds-title">
         <div className="wrap grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
           <Reveal>
             <p className="ds-kicker">Digital growth services</p>
@@ -113,7 +113,7 @@ export default function DigitalServices() {
         </table>
       </section>
 
-      <section className="ds-budget mt-16" aria-labelledby="ds-budget">
+      <section id="ads" className="ds-budget mt-16" aria-labelledby="ds-budget">
         <div className="wrap grid gap-8 lg:grid-cols-2">
           <div>
             <h2 id="ds-budget">Management fees and ad spend are different</h2>
@@ -122,12 +122,17 @@ export default function DigitalServices() {
             <Cta plan="ads" className="mt-5">Ask about Meta Ads</Cta>
           </div>
           <div>
-            <h3>Example budgets</h3>
+            <h3>Example budgets and estimated views</h3>
             <table className="ds-table ds-table-small">
-              <thead><tr><th scope="col">Daily budget</th><th scope="col">7 days</th><th scope="col">30 days</th></tr></thead>
-              <tbody>{AD_BUDGETS.map((d) => <tr key={d}><th scope="row">{inr(d)}</th><td>{inr(adSpend(d).weekly)}</td><td>{inr(adSpend(d).thirtyDay)}</td></tr>)}</tbody>
+              <thead><tr><th scope="col">Daily budget</th><th scope="col">7 days</th><th scope="col">30 days</th><th scope="col">Estimated views in 30 days</th></tr></thead>
+              <tbody>{AD_BUDGETS.map((d) => {
+                const { weekly, thirtyDay } = adSpend(d)
+                const views = adViews(thirtyDay)
+                return <tr key={d}><th scope="row">{inr(d)}</th><td>{inr(weekly)}</td><td>{inr(thirtyDay)}</td><td>{views.fewest.toLocaleString('en-IN')} to {views.most.toLocaleString('en-IN')}</td></tr>
+              })}</tbody>
             </table>
             <p className="ds-note">These are illustrative spending calculations, not recommended minimum budgets. Actual advertising spend depends on the client’s decision.</p>
+            <p className="ds-note">Views are estimates, not a promise. A view is one showing of your ad, and the same person may see it more than once, so fewer people are reached than the view count. They assume {inr(CPM_INDIA.low)} to {inr(CPM_INDIA.high)} per 1,000 views, a <a className="underline" href={CPM_SOURCE} target="_blank" rel="noopener noreferrer">published 2026 India range from AdsSarthi</a>. Audience, season and ad quality change the result, and festival weeks usually cost more.</p>
           </div>
         </div>
       </section>
@@ -145,7 +150,25 @@ export default function DigitalServices() {
 
       <section className="wrap mt-16" aria-labelledby="ds-process">
         <h2 id="ds-process">How we work together</h2>
-        <ol className="ds-steps">{data.STEPS.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
+        <p className="ds-process-intro">You always see and approve the content before it is published.</p>
+        <div className="ds-phases">
+          {data.PHASES.map(([phase, when], p) => (
+            <div key={phase} className="ds-phase">
+              <h3>{phase}</h3>
+              <p className="ds-when">{when}</p>
+              <ol className="ds-steps" start={p * 3 + 1}>
+                {data.STEPS.slice(p * 3, p * 3 + 3).map(([title, text, who], i) => (
+                  <li key={title} data-who={who}>
+                    <span className="ds-num" aria-hidden="true">{p * 3 + i + 1}</span>
+                    <h4>{title}</h4>
+                    <span className="ds-who">{who}</span>
+                    <p>{text}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="wrap mt-16 grid gap-8 lg:grid-cols-2" aria-label="Billing terms and questions">

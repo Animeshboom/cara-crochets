@@ -38,7 +38,7 @@ export const DRAFT_TERMS = [
   'Content types are planned around the campaign and the material available.',
   'The 8 drafts are a combined weekly total across all content types. They are not 8 finished video reels.',
   'Nothing is published without your approval.',
-  'The number of revisions is limited: [REVISION_LIMIT, to be written into the service agreement].',
+  'Each content draft includes 2 rounds of changes.',
   'Content beyond the agreed scope is charged separately.',
 ]
 export const ADS_WORK = ['Advertising strategy', 'Audience research', 'Target audience selection', 'Campaign planning', 'Campaign setup', 'Ad set configuration', 'Advertising creative coordination', 'Campaign launch', 'Performance monitoring', 'Budget allocation guidance', 'Campaign optimization', 'Performance analysis', 'Monthly advertising report', 'Recommendations for improvement']
@@ -74,16 +74,23 @@ export const COMPARISON: [string, string, string][] = [
 export const OWNERSHIP = ['Your Instagram accounts stay your property.', 'Your Facebook pages stay your property.', 'Meta Business Manager stays under your control.', 'Advertising accounts stay under your ownership.', 'We receive authorized access to perform the agreed services.', 'You control your advertising payment methods.', 'You can review campaign performance and spending.']
 
 export const STEPS = [
-  ['Initial discussion', 'We learn about your business, products and objectives.'],
-  ['Account access', 'You grant authorized Instagram, Facebook and advertising account access.'],
-  ['Content collection', 'You send product photos, videos, brand assets and business information.'],
-  ['Content planning', 'We prepare the monthly content plan and campaign direction.'],
-  ['Creative preparation', 'We create the agreed drafts and improve your material.'],
-  ['Your approval', 'You review and approve the content.'],
-  ['Publishing and launch', 'Agreed posts are scheduled and approved campaigns launched.'],
-  ['Monitoring', 'We watch the available campaign and social performance.'],
-  ['Monthly reporting', 'You receive a performance report and recommendations.'],
+  ['Initial discussion', 'We learn about your business, products and objectives.', 'Together'],
+  ['Account access', 'You grant authorized Instagram, Facebook and advertising account access.', 'You'],
+  ['Content collection', 'You send product photos, videos, brand assets and business information.', 'You'],
+  ['Content planning', 'We prepare the monthly content plan and campaign direction.', 'We do'],
+  ['Creative preparation', 'We create the agreed drafts and improve your material.', 'We do'],
+  ['Your approval', 'You review and approve the content.', 'You'],
+  ['Publishing and launch', 'Agreed posts are scheduled and approved campaigns launched.', 'We do'],
+  ['Monitoring', 'We watch the available campaign and social performance.', 'We do'],
+  ['Monthly reporting', 'You receive a performance report and recommendations.', 'We do'],
 ]
+
+/** The nine steps, grouped three at a time. */
+export const PHASES = [
+  ['Getting started', 'Once, at the beginning'],
+  ['Plan and approve', 'Before anything goes out'],
+  ['Publish and report', 'While campaigns run'],
+] as const
 
 export const TERMS = [
   'Both packages are monthly services.',
@@ -93,7 +100,9 @@ export const TERMS = [
   'Actual advertising spend is separate, and you choose the budget.',
   'Work outside the agreed scope is charged separately.',
   'Delivery depends on receiving your material and approvals on time.',
-  'Cancellation, refund and contract terms: [TO BE CONFIRMED in the service agreement].',
+  'Each content draft includes 2 rounds of changes.',
+  'You can cancel a monthly plan with 15 days’ notice.',
+  'Fees already paid are not refunded.',
 ]
 
 export const FAQS = [
